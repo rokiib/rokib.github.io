@@ -57,14 +57,15 @@
       border: 2px solid var(--primary-color);
       color: white;
       font-weight: 600;
-      padding: 0.7rem 1.5rem;
-      border-radius: 0.75rem;
+      padding: 0.5rem 1.2rem;
+      border-radius: 0.5rem;
       display: inline-flex;
       gap: 0.5rem;
       align-items: center;
       text-decoration: none;
       transition: all 0.3s ease;
       cursor: pointer;
+      font-size: 0.95rem;
     }
     .btn-primary:hover {
       background-color: var(--primary-hover);
@@ -114,6 +115,7 @@
       margin-bottom: 2rem;
       box-shadow: 0 4px 18px rgba(72, 179, 175, 0.06);
       transition: box-shadow 0.3s ease, transform 0.3s ease;
+      flex: 1;
     }
     .skills-feature:hover {
       box-shadow: 0 8px 30px rgba(72, 179, 175, 0.12);
@@ -125,15 +127,14 @@
       min-width: 64px;
       text-align: center;
     }
-    @media (max-width: 900px) {
-      .skills-feature {
-        flex-direction: column;
-        text-align: center;
-        gap: 1rem;
-      }
-      .about-container {
-        flex-direction: column;
-        gap: 2.5rem;
+    .skills-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+    @media (max-width: 1200px) {
+      .skills-container {
+        grid-template-columns: 1fr;
       }
     }
     .about-photo {
@@ -240,6 +241,11 @@
       gap: 2.5rem;
       align-items: center;
       text-align: left;
+      max-width: 1200px;
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
     }
     @media (max-width: 768px) {
       section#hero {
@@ -341,32 +347,34 @@
     <section id="skills" class="my-20 bg-white py-14">
       <h2 class="section-title text-center mb-10">Skills</h2>
       <div class="max-w-5xl mx-auto">
-        <div class="skills-feature">
-          <i class="fas fa-broom"></i>
-          <div>
-            <h4 class="text-2xl font-bold mb-1">Data Cleaning</h4>
-            <p class="text-gray-500 text-lg">Expert at preparing and sanitizing large, messy datasets for robust analysis and insights.</p>
+        <div class="skills-container">
+          <div class="skills-feature">
+            <i class="fas fa-broom"></i>
+            <div>
+              <h4 class="text-2xl font-bold mb-1">Data Cleaning</h4>
+              <p class="text-gray-500 text-lg">Expert at preparing and sanitizing large, messy datasets for robust analysis and insights.</p>
+            </div>
           </div>
-        </div>
-        <div class="skills-feature">
-          <i class="fas fa-random"></i>
-          <div>
-            <h4 class="text-2xl font-bold mb-1">ETL</h4>
-            <p class="text-gray-500 text-lg">Efficient workflows for sophisticated data extraction, transformation, and loading operations.</p>
+          <div class="skills-feature">
+            <i class="fas fa-random"></i>
+            <div>
+              <h4 class="text-2xl font-bold mb-1">ETL</h4>
+              <p class="text-gray-500 text-lg">Efficient workflows for sophisticated data extraction, transformation, and loading operations.</p>
+            </div>
           </div>
-        </div>
-        <div class="skills-feature">
-          <i class="fas fa-cubes"></i>
-          <div>
-            <h4 class="text-2xl font-bold mb-1">Data Modeling</h4>
-            <p class="text-gray-500 text-lg">Designing scalable and logical data models for analysis and BI implementation.</p>
+          <div class="skills-feature">
+            <i class="fas fa-cubes"></i>
+            <div>
+              <h4 class="text-2xl font-bold mb-1">Data Modeling</h4>
+              <p class="text-gray-500 text-lg">Designing scalable and logical data models for analysis and BI implementation.</p>
+            </div>
           </div>
-        </div>
-        <div class="skills-feature">
-          <i class="fas fa-chart-bar"></i>
-          <div>
-            <h4 class="text-2xl font-bold mb-1">Dashboard & Reporting</h4>
-            <p class="text-gray-500 text-lg">Creating actionable dashboards and dynamic reports in Power BI & Excel platforms.</p>
+          <div class="skills-feature">
+            <i class="fas fa-chart-bar"></i>
+            <div>
+              <h4 class="text-2xl font-bold mb-1">Dashboard & Reporting</h4>
+              <p class="text-gray-500 text-lg">Creating actionable dashboards and dynamic reports in Power BI & Excel platforms.</p>
+            </div>
           </div>
         </div>
         <div class="skills-feature">
