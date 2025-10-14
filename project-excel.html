@@ -1,0 +1,385 @@
+# Create Project 2: Power BI Dashboard
+project_powerbi = '''<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Operations Dashboard (Power BI) - Mohammad Rokib Hasan</title>
+    
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%2348B3AF'/><text x='50' y='65' font-family='Arial, sans-serif' font-size='45' font-weight='bold' text-anchor='middle' fill='white'>RH</text></svg>">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    
+    <style>
+        :root {
+            --primary-color: #48B3AF;
+            --primary-hover: #3da39f;
+            --bg-primary: #fefefe;
+            --bg-secondary: #f8f9fa;
+            --text-primary: #2d3748;
+            --text-secondary: #4a5568;
+            --text-muted: #718096;
+            --border-color: #e2e8f0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        header {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            background-color: rgba(254, 254, 254, 0.85);
+        }
+
+        .metric-card {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-hover));
+            color: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .metric-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .section-card {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+            margin-bottom: 2rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: rgba(72, 179, 175, 0.1);
+            color: var(--primary-color);
+            border-radius: 20px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin: 0.25rem;
+        }
+
+        .dashboard-preview {
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+            margin: 2rem 0;
+        }
+
+        .dashboard-preview img {
+            width: 100%;
+            height: auto;
+        }
+
+        .dax-code {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 1.5rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            margin: 1rem 0;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="fixed top-0 left-0 right-0 z-50 shadow-sm border-b border-gray-200">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="index.html" class="text-xl font-bold text-gray-800 hover:text-[#48B3AF] transition-colors">← Back to Portfolio</a>
+            <a href="index.html#contact" class="bg-[#48B3AF] text-white font-semibold py-2.5 px-6 rounded-lg shadow-lg hover:bg-[#3da39f] transition-all duration-300">
+                Contact Me
+            </a>
+        </nav>
+    </header>
+
+    <!-- PROJECT HERO -->
+    <section class="pt-32 pb-16 bg-gradient-to-br from-[#48B3AF] to-[#3da39f]">
+        <div class="container mx-auto px-6">
+            <div class="max-w-4xl mx-auto text-center text-white">
+                <h1 class="text-5xl font-bold mb-6">Customer Operations Dashboard</h1>
+                <p class="text-xl mb-8 opacity-90">Interactive Power BI dashboard tracking customer service KPIs and operational efficiency metrics</p>
+                <div class="flex flex-wrap justify-center gap-3">
+                    <span class="badge bg-white text-[#48B3AF]">Power BI</span>
+                    <span class="badge bg-white text-[#48B3AF]">DAX</span>
+                    <span class="badge bg-white text-[#48B3AF]">Data Modeling</span>
+                    <span class="badge bg-white text-[#48B3AF]">Dashboards</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJECT DETAILS -->
+    <section class="py-16 bg-gray-50">
+        <div class="container mx-auto px-6 max-w-5xl">
+
+            <!-- Dashboard Preview -->
+            <div class="dashboard-preview">
+                <!-- REPLACE WITH YOUR ACTUAL DASHBOARD SCREENSHOT -->
+                <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1200&h=600&fit=crop" alt="Power BI Dashboard Preview">
+            </div>
+
+            <!-- Overview -->
+            <div class="section-card">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">Project Overview</h2>
+                <p class="text-gray-700 text-lg leading-relaxed mb-4">
+                    This Power BI dashboard was designed to provide real-time visibility into customer service operations for an e-commerce company. Drawing from my customer service background, I built this dashboard to track key performance indicators that matter most to operations managers: response times, resolution rates, customer satisfaction scores, and team productivity.
+                </p>
+                <p class="text-gray-700 text-lg leading-relaxed">
+                    The dashboard features interactive filters for date ranges, team members, and issue categories, enabling managers to drill down into specific performance areas. Using DAX measures and calculated columns, I created dynamic KPIs that update automatically as new data is refreshed.
+                </p>
+            </div>
+
+            <!-- Key Metrics -->
+            <div class="section-card">
+                <h2 class="text-3xl font-bold text-gray-900 mb-6">Key Performance Indicators</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="metric-card">
+                        <div class="text-4xl font-bold mb-2">92%</div>
+                        <div class="text-lg opacity-90">Customer Satisfaction Rate</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="text-4xl font-bold mb-2">2.4 hrs</div>
+                        <div class="text-lg opacity-90">Average Response Time</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="text-4xl font-bold mb-2">87%</div>
+                        <div class="text-lg opacity-90">First Contact Resolution</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Problem Statement -->
+            <div class="section-card">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">Problem Statement</h2>
+                <p class="text-gray-700 text-lg leading-relaxed">
+                    The customer service team was manually compiling weekly reports from multiple Excel files, a process that took 4-5 hours per week. Managers lacked real-time visibility into team performance and couldn't quickly identify bottlenecks or underperforming areas. The goal was to create an automated, interactive dashboard that provides instant insights and enables data-driven decision-making.
+                </p>
+            </div>
+
+            <!-- Methodology -->
+            <div class="section-card">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">Methodology</h2>
+                <div class="space-y-4">
+                    <div class="bg-gray-50 border-l-4 border-[#48B3AF] p-4 rounded">
+                        <h3 class="font-semibold text-lg mb-2">1. Data Preparation & Modeling</h3>
+                        <p class="text-gray-700">Connected to multiple data sources including CRM system and Excel files. Created a star schema data model with fact tables for tickets and dimension tables for agents, categories, and dates.</p>
+                    </div>
+                    <div class="bg-gray-50 border-l-4 border-[#48B3AF] p-4 rounded">
+                        <h3 class="font-semibold text-lg mb-2">2. DAX Measures Creation</h3>
+                        <p class="text-gray-700">Developed complex DAX measures for KPIs including response time averages, resolution rates, satisfaction scores, and trend analyses using time intelligence functions.</p>
+                    </div>
+                    <div class="bg-gray-50 border-l-4 border-[#48B3AF] p-4 rounded">
+                        <h3 class="font-semibold text-lg mb-2">3. Visualization Design</h3>
+                        <p class="text-gray-700">Created intuitive visualizations including line charts for trends, bar charts for comparisons, KPI cards for quick insights, and slicers for interactive filtering.</p>
+                    </div>
+                    <div class="bg-gray-50 border-l-4 border-[#48B3AF] p-4 rounded">
+                        <h3 class="font-semibold text-lg mb-2">4. Automation & Publishing</h3>
+                        <p class="text-gray-700">Set up scheduled data refresh in Power BI Service, ensuring the dashboard updates automatically every morning with previous day's data.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DAX Examples -->
+            <div class="section-card">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">DAX Measures Examples</h2>
+                
+                <h3 class="text-xl font-semibold text-gray-800 mb-3 mt-6">Average Response Time</h3>
+                <p class="text-gray-600 mb-3">Calculates the average time between ticket creation and first agent response.</p>
+                <div class="dax-code">
+<code>Avg Response Time = 
+CALCULATE(
+    AVERAGEX(
+        Tickets,
+        DATEDIFF(
+            Tickets[Created Date],
+            Tickets[First Response Date],
+            HOUR
+        )
+    ),
+    Tickets[Status] <> "Pending"
+)</code>
+                </div>
+
+                <h3 class="text-xl font-semibold text-gray-800 mb-3 mt-6">Customer Satisfaction Rate</h3>
+                <p class="text-gray-600 mb-3">Percentage of tickets with ratings of 4 or 5 stars out of total rated tickets.</p>
+                <div class="dax-code">
+<code>CSAT Rate = 
+VAR PositiveRatings = 
+    CALCULATE(
+        COUNTROWS(Tickets),
+        Tickets[Rating] >= 4,
+        Tickets[Rating] <> BLANK()
+    )
+VAR TotalRatings = 
+    CALCULATE(
+        COUNTROWS(Tickets),
+        Tickets[Rating] <> BLANK()
+    )
+RETURN
+    DIVIDE(PositiveRatings, TotalRatings, 0)</code>
+                </div>
+
+                <h3 class="text-xl font-semibold text-gray-800 mb-3 mt-6">Month-over-Month Growth</h3>
+                <p class="text-gray-600 mb-3">Compares current month ticket volume to previous month using time intelligence.</p>
+                <div class="dax-code">
+<code>MoM Growth % = 
+VAR CurrentMonth = COUNTROWS(Tickets)
+VAR PreviousMonth = 
+    CALCULATE(
+        COUNTROWS(Tickets),
+        DATEADD(Dates[Date], -1, MONTH)
+    )
+RETURN
+    DIVIDE(
+        CurrentMonth - PreviousMonth,
+        PreviousMonth,
+        0
+    )</code>
+                </div>
+            </div>
+
+            <!-- Dashboard Features -->
+            <div class="section-card">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">Dashboard Features</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-gray-50 p-6 rounded-lg">
+                        <div class="flex items-center mb-3">
+                            <i class="fas fa-chart-line text-[#48B3AF] text-2xl mr-3"></i>
+                            <h3 class="font-semibold text-lg">Performance Trends</h3>
+                        </div>
+                        <p class="text-gray-700">Track key metrics over time with trend lines showing weekly and monthly patterns</p>
+                    </div>
+                    <div class="bg-gray-50 p-6 rounded-lg">
+                        <div class="flex items-center mb-3">
+                            <i class="fas fa-users text-[#48B3AF] text-2xl mr-3"></i>
+                            <h3 class="font-semibold text-lg">Team Performance</h3>
+                        </div>
+                        <p class="text-gray-700">Individual agent metrics with comparisons to team averages and targets</p>
+                    </div>
+                    <div class="bg-gray-50 p-6 rounded-lg">
+                        <div class="flex items-center mb-3">
+                            <i class="fas fa-filter text-[#48B3AF] text-2xl mr-3"></i>
+                            <h3 class="font-semibold text-lg">Interactive Filters</h3>
+                        </div>
+                        <p class="text-gray-700">Dynamic slicers for date ranges, categories, priority levels, and team members</p>
+                    </div>
+                    <div class="bg-gray-50 p-6 rounded-lg">
+                        <div class="flex items-center mb-3">
+                            <i class="fas fa-exclamation-triangle text-[#48B3AF] text-2xl mr-3"></i>
+                            <h3 class="font-semibold text-lg">Alert Indicators</h3>
+                        </div>
+                        <p class="text-gray-700">Visual alerts for metrics falling below targets or showing negative trends</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results & Impact -->
+            <div class="section-card">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">Results & Business Impact</h2>
+                <ul class="space-y-3 text-gray-700 text-lg">
+                    <li class="flex items-start">
+                        <span class="text-[#48B3AF] mr-3 text-2xl">✓</span>
+                        <span>Reduced weekly reporting time from 4-5 hours to 15 minutes with automated data refresh</span>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="text-[#48B3AF] mr-3 text-2xl">✓</span>
+                        <span>Enabled managers to identify and address performance issues in real-time rather than waiting for weekly reports</span>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="text-[#48B3AF] mr-3 text-2xl">✓</span>
+                        <span>Improved team accountability with transparent, accessible performance metrics visible to all team members</span>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="text-[#48B3AF] mr-3 text-2xl">✓</span>
+                        <span>Increased customer satisfaction score by 8% within 3 months through data-driven coaching interventions</span>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="text-[#48B3AF] mr-3 text-2xl">✓</span>
+                        <span>Dashboard adopted by 3 additional teams within the organization after initial success</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Tools & Technologies -->
+            <div class="section-card">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">Tools & Technologies</h2>
+                <div class="flex flex-wrap gap-3">
+                    <span class="badge">Power BI Desktop</span>
+                    <span class="badge">Power BI Service</span>
+                    <span class="badge">DAX</span>
+                    <span class="badge">Power Query</span>
+                    <span class="badge">Data Modeling</span>
+                    <span class="badge">Star Schema</span>
+                    <span class="badge">Time Intelligence</span>
+                    <span class="badge">Excel Integration</span>
+                    <span class="badge">Scheduled Refresh</span>
+                </div>
+            </div>
+
+            <!-- GitHub/Download Link -->
+            <div class="section-card bg-gradient-to-r from-gray-800 to-gray-900 text-white">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h2 class="text-2xl font-bold mb-2">Download Sample Dashboard</h2>
+                        <p class="opacity-90">Access the .pbix file and sample dataset for exploration</p>
+                    </div>
+                    <a href="#" class="bg-white text-gray-900 font-semibold py-3 px-8 rounded-lg hover:bg-gray-100 transition-colors duration-300 flex items-center gap-2">
+                        <i class="fas fa-download text-xl"></i>
+                        <span>Download</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <div class="flex justify-between items-center mt-12">
+                <a href="project-sql.html" class="text-[#48B3AF] font-semibold hover:underline flex items-center gap-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                    </svg>
+                    Previous Project
+                </a>
+                <a href="project-excel.html" class="text-[#48B3AF] font-semibold hover:underline flex items-center gap-2">
+                    Next Project
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                    </svg>
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 bg-white border-t border-gray-200 text-center text-gray-500">
+        <div class="container mx-auto px-6">
+            <p class="text-sm">&copy; <span id="current-year"></span> Mohammad Rokib Hasan. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>'''
+
+with open('project-powerbi.html', 'w', encoding='utf-8') as f:
+    f.write(project_powerbi)
+
+print("✅ project-powerbi.html created successfully!")

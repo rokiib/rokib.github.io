@@ -1,0 +1,394 @@
+# Create Project 3: Excel Analysis
+project_excel = '''<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Regional Sales Performance (Excel) - Mohammad Rokib Hasan</title>
+    
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%2348B3AF'/><text x='50' y='65' font-family='Arial, sans-serif' font-size='45' font-weight='bold' text-anchor='middle' fill='white'>RH</text></svg>">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    
+    <style>
+        :root {
+            --primary-color: #48B3AF;
+            --primary-hover: #3da39f;
+            --bg-primary: #fefefe;
+            --bg-secondary: #f8f9fa;
+            --text-primary: #2d3748;
+            --text-secondary: #4a5568;
+            --text-muted: #718096;
+            --border-color: #e2e8f0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        header {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            background-color: rgba(254, 254, 254, 0.85);
+        }
+
+        .metric-card {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-hover));
+            color: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .metric-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .section-card {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+            margin-bottom: 2rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: rgba(72, 179, 175, 0.1);
+            color: var(--primary-color);
+            border-radius: 20px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin: 0.25rem;
+        }
+
+        .excel-preview {
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+            margin: 2rem 0;
+        }
+
+        .excel-preview img {
+            width: 100%;
+            height: auto;
+        }
+
+        .formula-box {
+            background: #f7f7f7;
+            border-left: 4px solid var(--primary-color);
+            padding: 1rem;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            margin: 1rem 0;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="fixed top-0 left-0 right-0 z-50 shadow-sm border-b border-gray-200">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="index.html" class="text-xl font-bold text-gray-800 hover:text-[#48B3AF] transition-colors">← Back to Portfolio</a>
+            <a href="index.html#contact" class="bg-[#48B3AF] text-white font-semibold py-2.5 px-6 rounded-lg shadow-lg hover:bg-[#3da39f] transition-all duration-300">
+                Contact Me
+            </a>
+        </nav>
+    </header>
+
+    <!-- PROJECT HERO -->
+    <section class="pt-32 pb-16 bg-gradient-to-br from-[#48B3AF] to-[#3da39f]">
+        <div class="container mx-auto px-6">
+            <div class="max-w-4xl mx-auto text-center text-white">
+                <h1 class="text-5xl font-bold mb-6">Regional Sales Performance Analysis</h1>
+                <p class="text-xl mb-8 opacity-90">Comprehensive Excel dashboard with pivot tables and dynamic charts to track sales trends and regional performance</p>
+                <div class="flex flex-wrap justify-center gap-3">
+                    <span class="badge bg-white text-[#48B3AF]">Excel</span>
+                    <span class="badge bg-white text-[#48B3AF]">Pivot Tables</span>
+                    <span class="badge bg-white text-[#48B3AF]">Advanced Formulas</span>
+                    <span class="badge bg-white text-[#48B3AF]">Data Visualization</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJECT DETAILS -->
+    <section class="py-16 bg-gray-50">
+        <div class="container mx-auto px-6 max-w-5xl">
+
+            <!-- Dashboard Preview -->
+            <div class="excel-preview">
+                <!-- REPLACE WITH YOUR ACTUAL EXCEL DASHBOARD SCREENSHOT -->
+                <img src="https://images.unsplash.com/photo-1579952363873-27d3bfad9c0d?w=1200&h=600&fit=crop" alt="Excel Dashboard Preview">
+            </div>
+
+            <!-- Overview -->
+            <div class="section-card">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">Project Overview</h2>
+                <p class="text-gray-700 text-lg leading-relaxed mb-4">
+                    This Excel-based sales analysis dashboard provides a comprehensive view of regional sales performance across multiple product categories. Designed for a company with 8 sales regions, the dashboard tracks monthly and quarterly performance, identifies growth opportunities, and highlights underperforming areas requiring attention.
+                </p>
+                <p class="text-gray-700 text-lg leading-relaxed">
+                    Using advanced Excel features including pivot tables, dynamic named ranges, conditional formatting, and complex formulas (SUMIFS, INDEX-MATCH, VLOOKUP), I created an interactive reporting tool that updates automatically when new sales data is added. The dashboard includes variance analysis, trend forecasting, and automated alerts for significant deviations from targets.
+                </p>
+            </div>
+
+            <!-- Key Metrics -->
+            <div class="section-card">
+                <h2 class="text-3xl font-bold text-gray-900 mb-6">Key Findings</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="metric-card">
+                        <div class="text-4xl font-bold mb-2">$4.2M</div>
+                        <div class="text-lg opacity-90">Total Annual Sales</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="text-4xl font-bold mb-2">+22%</div>
+                        <div class="text-lg opacity-90">YoY Growth Rate</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="text-4xl font-bold mb-2">3 Regions</div>
+                        <div class="text-lg opacity-90">Exceeded 2025 Targets</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Problem Statement -->
+            <div class="section-card">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">Problem Statement</h2>
+                <p class="text-gray-700 text-lg leading-relaxed">
+                    The sales team was tracking regional performance using multiple disconnected Excel files, making it difficult to compare regions, identify trends, or spot issues quickly. Regional managers needed a consolidated view of their performance against targets, with the ability to drill down into product categories and time periods. The goal was to create a single, easy-to-update dashboard that provides instant insights without requiring technical expertise.
+                </p>
+            </div>
+
+            <!-- Methodology -->
+            <div class="section-card">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">Methodology</h2>
+                <div class="space-y-4">
+                    <div class="bg-gray-50 border-l-4 border-[#48B3AF] p-4 rounded">
+                        <h3 class="font-semibold text-lg mb-2">1. Data Consolidation & Cleaning</h3>
+                        <p class="text-gray-700">Consolidated sales data from 8 regional files into a master dataset. Standardized date formats, product names, and removed duplicates using Power Query and Excel functions.</p>
+                    </div>
+                    <div class="bg-gray-50 border-l-4 border-[#48B3AF] p-4 rounded">
+                        <h3 class="font-semibold text-lg mb-2">2. Pivot Table Analysis</h3>
+                        <p class="text-gray-700">Created multiple pivot tables to analyze sales by region, product category, time period, and salesperson. Used slicers for interactive filtering and drill-down capabilities.</p>
+                    </div>
+                    <div class="bg-gray-50 border-l-4 border-[#48B3AF] p-4 rounded">
+                        <h3 class="font-semibold text-lg mb-2">3. Advanced Formula Development</h3>
+                        <p class="text-gray-700">Developed complex formulas for variance analysis, growth rate calculations, ranking, and automated alerts using conditional formatting and data validation.</p>
+                    </div>
+                    <div class="bg-gray-50 border-l-4 border-[#48B3AF] p-4 rounded">
+                        <h3 class="font-semibold text-lg mb-2">4. Dashboard Design & Visualization</h3>
+                        <p class="text-gray-700">Designed a clean, professional dashboard with charts (bar, line, combo), KPI cards, heat maps, and conditional formatting to highlight key insights at a glance.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Excel Formulas -->
+            <div class="section-card">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">Key Excel Formulas</h2>
+                
+                <h3 class="text-xl font-semibold text-gray-800 mb-3 mt-6">Year-over-Year Growth Calculation</h3>
+                <p class="text-gray-600 mb-3">Calculates percentage growth compared to the same period last year.</p>
+                <div class="formula-box">
+=IFERROR((SUMIFS(Sales[Amount],Sales[Region],$B4,Sales[Year],2025) - 
+SUMIFS(Sales[Amount],Sales[Region],$B4,Sales[Year],2024)) / 
+SUMIFS(Sales[Amount],Sales[Region],$B4,Sales[Year],2024), 0)
+                </div>
+
+                <h3 class="text-xl font-semibold text-gray-800 mb-3 mt-6">Dynamic Top 5 Products</h3>
+                <p class="text-gray-600 mb-3">Extracts top 5 products by sales using INDEX-MATCH and LARGE functions.</p>
+                <div class="formula-box">
+=INDEX(Products[Product Name],
+MATCH(LARGE(Products[Total Sales],ROW(A1)),Products[Total Sales],0))
+                </div>
+
+                <h3 class="text-xl font-semibold text-gray-800 mb-3 mt-6">Variance Analysis with Conditional Alert</h3>
+                <p class="text-gray-600 mb-3">Compares actual sales to target and highlights significant negative variances.</p>
+                <div class="formula-box">
+=IF((Actual-Target)/Target < -0.1, "⚠️ Below Target", 
+IF((Actual-Target)/Target > 0.1, "✓ Above Target", "On Track"))
+                </div>
+
+                <h3 class="text-xl font-semibold text-gray-800 mb-3 mt-6">Rolling 3-Month Average</h3>
+                <p class="text-gray-600 mb-3">Smooths out monthly fluctuations to identify trends.</p>
+                <div class="formula-box">
+=AVERAGE(OFFSET($D$2, ROW()-ROW($D$2)-2, 0, 3, 1))
+                </div>
+            </div>
+
+            <!-- Dashboard Features -->
+            <div class="section-card">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">Dashboard Features</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-gray-50 p-6 rounded-lg">
+                        <div class="flex items-center mb-3">
+                            <i class="fas fa-table text-[#48B3AF] text-2xl mr-3"></i>
+                            <h3 class="font-semibold text-lg">Interactive Pivot Tables</h3>
+                        </div>
+                        <p class="text-gray-700">Multiple pivot tables with slicers for region, product, and time period filtering</p>
+                    </div>
+                    <div class="bg-gray-50 p-6 rounded-lg">
+                        <div class="flex items-center mb-3">
+                            <i class="fas fa-chart-bar text-[#48B3AF] text-2xl mr-3"></i>
+                            <h3 class="font-semibold text-lg">Dynamic Charts</h3>
+                        </div>
+                        <p class="text-gray-700">Auto-updating charts showing trends, comparisons, and performance against targets</p>
+                    </div>
+                    <div class="bg-gray-50 p-6 rounded-lg">
+                        <div class="flex items-center mb-3">
+                            <i class="fas fa-paint-brush text-[#48B3AF] text-2xl mr-3"></i>
+                            <h3 class="font-semibold text-lg">Conditional Formatting</h3>
+                        </div>
+                        <p class="text-gray-700">Color-coded heat maps and data bars to quickly identify high/low performers</p>
+                    </div>
+                    <div class="bg-gray-50 p-6 rounded-lg">
+                        <div class="flex items-center mb-3">
+                            <i class="fas fa-bell text-[#48B3AF] text-2xl mr-3"></i>
+                            <h3 class="font-semibold text-lg">Automated Alerts</h3>
+                        </div>
+                        <p class="text-gray-700">Visual alerts for regions or products falling more than 10% below targets</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Technical Implementation -->
+            <div class="section-card">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">Technical Implementation</h2>
+                <ul class="space-y-3 text-gray-700 text-lg">
+                    <li class="flex items-start">
+                        <span class="text-[#48B3AF] mr-3 text-2xl">•</span>
+                        <span><strong>Power Query:</strong> Automated data import and transformation to handle monthly data updates</span>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="text-[#48B3AF] mr-3 text-2xl">•</span>
+                        <span><strong>Named Ranges:</strong> Dynamic named ranges ensure formulas automatically adjust as data grows</span>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="text-[#48B3AF] mr-3 text-2xl">•</span>
+                        <span><strong>Data Validation:</strong> Drop-down lists for consistent data entry and error prevention</span>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="text-[#48B3AF] mr-3 text-2xl">•</span>
+                        <span><strong>Macros (VBA):</strong> Simple macros for one-click data refresh and report generation</span>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="text-[#48B3AF] mr-3 text-2xl">•</span>
+                        <span><strong>Sparklines:</strong> In-cell trend charts for quick visual reference in summary tables</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Results & Impact -->
+            <div class="section-card">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">Results & Business Impact</h2>
+                <ul class="space-y-3 text-gray-700 text-lg">
+                    <li class="flex items-start">
+                        <span class="text-[#48B3AF] mr-3 text-2xl">✓</span>
+                        <span>Reduced monthly reporting time from 6 hours to 30 minutes through automation</span>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="text-[#48B3AF] mr-3 text-2xl">✓</span>
+                        <span>Identified 2 underperforming regions 3 months earlier than previous process, enabling corrective action</span>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="text-[#48B3AF] mr-3 text-2xl">✓</span>
+                        <span>Discovered seasonal patterns leading to better inventory planning and 12% reduction in stockouts</span>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="text-[#48B3AF] mr-3 text-2xl">✓</span>
+                        <span>Improved sales team accountability with transparent, accessible performance metrics</span>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="text-[#48B3AF] mr-3 text-2xl">✓</span>
+                        <span>Dashboard adopted as standard reporting tool across all 8 regional offices</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Tools & Technologies -->
+            <div class="section-card">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">Tools & Techniques</h2>
+                <div class="flex flex-wrap gap-3">
+                    <span class="badge">Microsoft Excel</span>
+                    <span class="badge">Pivot Tables</span>
+                    <span class="badge">Power Query</span>
+                    <span class="badge">VLOOKUP/INDEX-MATCH</span>
+                    <span class="badge">SUMIFS/COUNTIFS</span>
+                    <span class="badge">Conditional Formatting</span>
+                    <span class="badge">Data Validation</span>
+                    <span class="badge">Charts & Graphs</span>
+                    <span class="badge">Named Ranges</span>
+                    <span class="badge">VBA Macros</span>
+                </div>
+            </div>
+
+            <!-- Download Link -->
+            <div class="section-card bg-gradient-to-r from-gray-800 to-gray-900 text-white">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h2 class="text-2xl font-bold mb-2">Download Excel Template</h2>
+                        <p class="opacity-90">Get the complete Excel workbook with sample data and instructions</p>
+                    </div>
+                    <a href="#" class="bg-white text-gray-900 font-semibold py-3 px-8 rounded-lg hover:bg-gray-100 transition-colors duration-300 flex items-center gap-2">
+                        <i class="fas fa-file-excel text-xl text-green-600"></i>
+                        <span>Download</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <div class="flex justify-between items-center mt-12">
+                <a href="project-powerbi.html" class="text-[#48B3AF] font-semibold hover:underline flex items-center gap-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                    </svg>
+                    Previous Project
+                </a>
+                <a href="index.html" class="text-[#48B3AF] font-semibold hover:underline flex items-center gap-2">
+                    Back to Projects
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path>
+                    </svg>
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 bg-white border-t border-gray-200 text-center text-gray-500">
+        <div class="container mx-auto px-6">
+            <p class="text-sm">&copy; <span id="current-year"></span> Mohammad Rokib Hasan. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>'''
+
+with open('project-excel.html', 'w', encoding='utf-8') as f:
+    f.write(project_excel)
+
+print("✅ project-excel.html created successfully!")
+print("\n" + "="*60)
+print("ALL FILES CREATED SUCCESSFULLY!")
+print("="*60)
+print("\nYour portfolio website is ready with:")
+print("✓ index.html (main portfolio page)")
+print("✓ project-sql.html (SQL E-commerce Analysis)")
+print("✓ project-powerbi.html (Power BI Dashboard)")
+print("✓ project-excel.html (Excel Sales Analysis)")
