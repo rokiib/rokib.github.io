@@ -1,4 +1,5 @@
-<!DOCTYPE html>
+# Create the main index.html file
+index_html = '''<!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
@@ -9,7 +10,7 @@
     <title>Mohammad Rokib Hasan - Data Analytics Portfolio</title>
     
     <!-- Favicon -->
-    <link rel="icon" type="image/svg+xml" href="/.assets/favicon-32x32.png' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%2348B3AF'/><text x='50' y='65' font-family='Arial, sans-serif' font-size='45' font-weight='bold' text-anchor='middle' fill='white'>RH</text></svg>">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%2348B3AF'/><text x='50' y='65' font-family='Arial, sans-serif' font-size='45' font-weight='bold' text-anchor='middle' fill='white'>RH</text></svg>">
     
     <!-- External Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,16 +23,16 @@
     
     <!-- Custom Styles -->
     <style>
-        /* Eye-friendly color scheme - Reduced contrast and warmer tones */
+        /* Eye-friendly color scheme */
         :root {
             --primary-color: #48B3AF;
             --primary-hover: #3da39f;
-            --bg-primary: #fefefe; /* Slightly warmer white */
-            --bg-secondary: #f8f9fa; /* Softer grey background */
-            --text-primary: #2d3748; /* Softer dark grey */
-            --text-secondary: #4a5568; /* Medium grey */
-            --text-muted: #718096; /* Light grey */
-            --border-color: #e2e8f0; /* Subtle borders */
+            --bg-primary: #fefefe;
+            --bg-secondary: #f8f9fa;
+            --text-primary: #2d3748;
+            --text-secondary: #4a5568;
+            --text-muted: #718096;
+            --border-color: #e2e8f0;
         }
 
         * {
@@ -48,7 +49,6 @@
             -moz-osx-font-smoothing: grayscale;
         }
 
-        /* Header styles */
         header {
             backdrop-filter: blur(20px);
             -webkit-backdrop-filter: blur(20px);
@@ -56,7 +56,6 @@
             background-color: rgba(254, 254, 254, 0.85);
         }
 
-        /* Button styles */
         .btn-primary {
             background-color: var(--primary-color);
             border: 2px solid var(--primary-color);
@@ -70,7 +69,6 @@
             box-shadow: 0 10px 25px rgba(72, 179, 175, 0.25);
         }
 
-        /* Card styles with softer shadows */
         .modern-card {
             background: var(--bg-primary);
             border-radius: 16px;
@@ -84,12 +82,10 @@
             transform: translateY(-2px);
         }
 
-        /* Softer background sections */
         .bg-gray-50 {
             background-color: var(--bg-secondary) !important;
         }
 
-        /* Text color adjustments */
         .text-gray-800 {
             color: var(--text-primary) !important;
         }
@@ -101,58 +97,6 @@
         .text-gray-500 {
             color: var(--text-muted) !important;
         }
-
-        /* Professional documentation styling */
-        .project-documentation {
-            background: var(--bg-primary);
-            border-radius: 12px;
-            border: 1px solid var(--border-color);
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
-        }
-
-        .doc-section {
-            border-bottom: 1px solid var(--border-color);
-            padding: 1.5rem;
-        }
-
-        .doc-section:last-child {
-            border-bottom: none;
-        }
-
-        .methodology-step {
-            background: var(--bg-secondary);
-            border-left: 4px solid var(--primary-color);
-            padding: 1rem;
-            margin: 0.5rem 0;
-        }
-
-        .metric-card {
-            background: linear-gradient(135deg, var(--primary-color), var(--primary-hover));
-            color: white;
-            border-radius: 8px;
-            padding: 1rem;
-            text-align: center;
-        }
-
-        /* GitHub button styling */
-        .github-btn {
-            background: #24292e;
-            color: white;
-            border: none;
-            padding: 0.75rem 1.5rem;
-            border-radius: 8px;
-            font-weight: 600;
-            transition: all 0.3s ease;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .github-btn:hover {
-            background: #1a1e22;
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(36, 41, 46, 0.3);
-        }
     </style>
 </head>
 <body>
@@ -160,10 +104,8 @@
     <!-- HEADER NAVIGATION -->
     <header class="fixed top-0 left-0 right-0 z-50 shadow-sm border-b border-gray-200">
         <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
-            <!-- Logo -->
-            <a href="#hero" class="text-xl font-bold text-gray-800 hover:text-[#48B3AF] transition-colors">RH</a>
+            <a href="index.html" class="text-xl font-bold text-gray-800 hover:text-[#48B3AF] transition-colors">RH</a>
             
-            <!-- Desktop Navigation -->
             <div class="hidden md:flex space-x-8 text-sm font-medium items-center">
                 <a href="#skills" class="text-gray-600 hover:text-[#48B3AF] transition-colors duration-300">Skills</a>
                 <a href="#projects" class="text-gray-600 hover:text-[#48B3AF] transition-colors duration-300">Projects</a>
@@ -175,7 +117,6 @@
                 </a>
             </div>
             
-            <!-- Mobile Menu Button -->
             <div class="md:hidden flex items-center">
                 <button id="menu-button" class="text-gray-800 focus:outline-none">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -185,7 +126,6 @@
             </div>
         </nav>
         
-        <!-- Mobile Menu -->
         <div id="mobile-menu" class="hidden md:hidden bg-white/95 backdrop-blur-lg shadow-lg border-t border-gray-200">
             <a href="#skills" class="block py-3 px-6 text-gray-600 hover:text-[#48B3AF] hover:bg-gray-50 transition-colors duration-300">Skills</a>
             <a href="#projects" class="block py-3 px-6 text-gray-600 hover:text-[#48B3AF] hover:bg-gray-50 transition-colors duration-300">Projects</a>
@@ -199,7 +139,6 @@
     <!-- HERO SECTION -->
     <section id="hero" class="relative pt-24 pb-16 md:pt-32 md:pb-24 min-h-screen flex items-center">
         <div class="container mx-auto px-6 flex flex-col md:flex-row items-center justify-between">
-            <!-- Left side content -->
             <div class="md:w-1/2 text-center md:text-left mb-10 md:mb-0">
                 <h1 class="text-5xl sm:text-6xl lg:text-7xl font-light text-gray-900 leading-tight mb-6">
                     MOHAMMAD <br>
@@ -227,11 +166,11 @@
                 </div>
             </div>
 
-            <!-- Right side image -->
             <div class="md:w-1/2 flex justify-center md:justify-end">
                 <div class="relative">
                     <div class="w-80 h-80 lg:w-96 lg:h-96 rounded-full bg-gradient-to-br from-[#48B3AF] to-[#3da39f] p-1 shadow-2xl">
                         <div class="w-full h-full bg-white rounded-full p-4 flex items-center justify-center">
+                            <!-- REPLACE THIS IMAGE URL WITH YOUR OWN -->
                             <img src="https://rokiib.github.io/assets/hero.png" alt="Mohammad Rokib Hasan" class="w-full h-full object-cover rounded-full">
                         </div>
                     </div>
@@ -315,67 +254,70 @@
             </p>
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
 
-                <!-- PROJECT 1: E-commerce Dashboard -->
+                <!-- PROJECT 1: E-commerce SQL Analysis -->
                 <div class="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 border border-gray-100">
                     <div class="relative">
-                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=400&h=250&fit=crop" alt="E-commerce Dashboard" class="w-full h-48 object-cover">
+                        <!-- REPLACE IMAGE URL -->
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=400&h=250&fit=crop" alt="E-commerce SQL Analysis" class="w-full h-48 object-cover">
                         <div class="absolute inset-0 bg-[#48B3AF]/10"></div>
                     </div>
                     <div class="p-6">
-                        <h3 class="text-xl font-semibold text-gray-900 mb-3">E-commerce Operations Dashboard</h3>
+                        <h3 class="text-xl font-semibold text-gray-900 mb-3">E-commerce Sales Analysis (SQL)</h3>
                         <p class="text-gray-600 mb-4 text-sm leading-relaxed">
-                            Interactive Power BI dashboard tracking key operational metrics including order fulfillment, customer satisfaction, and team performance.
+                            Analyzed 50,000+ transactions using advanced SQL queries to identify revenue trends, customer segments, and product performance patterns.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="bg-[#48B3AF]/10 text-[#48B3AF] text-xs font-semibold px-3 py-1 rounded-full">SQL</span>
+                            <span class="bg-[#48B3AF]/10 text-[#48B3AF] text-xs font-semibold px-3 py-1 rounded-full">Data Analysis</span>
+                            <span class="bg-[#48B3AF]/10 text-[#48B3AF] text-xs font-semibold px-3 py-1 rounded-full">E-commerce</span>
+                        </div>
+                        <a href="project-sql.html" class="w-full bg-[#48B3AF] text-white font-semibold py-3 px-4 rounded-lg hover:bg-[#3da39f] transition-colors duration-300 block text-center">
+                            View Details
+                        </a>
+                    </div>
+                </div>
+
+                <!-- PROJECT 2: Power BI Dashboard -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 border border-gray-100">
+                    <div class="relative">
+                        <!-- REPLACE IMAGE URL -->
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=400&h=250&fit=crop" alt="Power BI Dashboard" class="w-full h-48 object-cover">
+                        <div class="absolute inset-0 bg-[#48B3AF]/10"></div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-900 mb-3">Customer Operations Dashboard (Power BI)</h3>
+                        <p class="text-gray-600 mb-4 text-sm leading-relaxed">
+                            Built interactive Power BI dashboard tracking KPIs, customer satisfaction scores, and operational efficiency metrics for management insights.
                         </p>
                         <div class="flex flex-wrap gap-2 mb-6">
                             <span class="bg-[#48B3AF]/10 text-[#48B3AF] text-xs font-semibold px-3 py-1 rounded-full">Power BI</span>
-                            <span class="bg-[#48B3AF]/10 text-[#48B3AF] text-xs font-semibold px-3 py-1 rounded-full">SQL</span>
-                            <span class="bg-[#48B3AF]/10 text-[#48B3AF] text-xs font-semibold px-3 py-1 rounded-full">Data Visualization</span>
+                            <span class="bg-[#48B3AF]/10 text-[#48B3AF] text-xs font-semibold px-3 py-1 rounded-full">DAX</span>
+                            <span class="bg-[#48B3AF]/10 text-[#48B3AF] text-xs font-semibold px-3 py-1 rounded-full">Dashboards</span>
                         </div>
-                        <a href="project1.html" class="w-full bg-[#48B3AF] text-white font-semibold py-3 px-4 rounded-lg hover:bg-[#3da39f] transition-colors duration-300 block text-center">
+                        <a href="project-powerbi.html" class="w-full bg-[#48B3AF] text-white font-semibold py-3 px-4 rounded-lg hover:bg-[#3da39f] transition-colors duration-300 block text-center">
                             View Details
                         </a>
                     </div>
                 </div>
 
-                <!-- PROJECT 2: Customer Churn Analysis -->
+                <!-- PROJECT 3: Excel Analysis -->
                 <div class="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 border border-gray-100">
                     <div class="relative">
-                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=400&h=250&fit=crop" alt="Customer Churn Analysis" class="w-full h-48 object-cover">
+                        <!-- REPLACE IMAGE URL -->
+                        <img src="https://images.unsplash.com/photo-1579952363873-27d3bfad9c0d?w=400&h=250&fit=crop" alt="Excel Sales Analysis" class="w-full h-48 object-cover">
                         <div class="absolute inset-0 bg-[#48B3AF]/10"></div>
                     </div>
                     <div class="p-6">
-                        <h3 class="text-xl font-semibold text-gray-900 mb-3">Customer Churn Analysis</h3>
+                        <h3 class="text-xl font-semibold text-gray-900 mb-3">Regional Sales Performance (Excel)</h3>
                         <p class="text-gray-600 mb-4 text-sm leading-relaxed">
-                            Analyzed customer behavior data to identify key factors leading to churn, creating a predictive model to retain at-risk customers.
-                        </p>
-                        <div class="flex flex-wrap gap-2 mb-6">
-                            <span class="bg-[#48B3AF]/10 text-[#48B3AF] text-xs font-semibold px-3 py-1 rounded-full">Python</span>
-                            <span class="bg-[#48B3AF]/10 text-[#48B3AF] text-xs font-semibold px-3 py-1 rounded-full">Machine Learning</span>
-                            <span class="bg-[#48B3AF]/10 text-[#48B3AF] text-xs font-semibold px-3 py-1 rounded-full">Analytics</span>
-                        </div>
-                        <a href="project2.html" class="w-full bg-[#48B3AF] text-white font-semibold py-3 px-4 rounded-lg hover:bg-[#3da39f] transition-colors duration-300 block text-center">
-                            View Details
-                        </a>
-                    </div>
-                </div>
-
-                <!-- PROJECT 3: Regional Sales Performance -->
-                <div class="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 border border-gray-100">
-                    <div class="relative">
-                        <img src="https://images.unsplash.com/photo-1579952363873-27d3bfad9c0d?w=400&h=250&fit=crop" alt="Sales Performance Dashboard" class="w-full h-48 object-cover">
-                        <div class="absolute inset-0 bg-[#48B3AF]/10"></div>
-                    </div>
-                    <div class="p-6">
-                        <h3 class="text-xl font-semibold text-gray-900 mb-3">Regional Sales Performance</h3>
-                        <p class="text-gray-600 mb-4 text-sm leading-relaxed">
-                            Interactive Excel dashboard tracking sales performance across regions, identifying top-performing areas and growth opportunities.
+                            Created comprehensive Excel dashboard with pivot tables, dynamic charts, and advanced formulas to track regional sales trends and forecasting.
                         </p>
                         <div class="flex flex-wrap gap-2 mb-6">
                             <span class="bg-[#48B3AF]/10 text-[#48B3AF] text-xs font-semibold px-3 py-1 rounded-full">Excel</span>
-                            <span class="bg-[#48B3AF]/10 text-[#48B3AF] text-xs font-semibold px-3 py-1 rounded-full">Data Cleaning</span>
+                            <span class="bg-[#48B3AF]/10 text-[#48B3AF] text-xs font-semibold px-3 py-1 rounded-full">Pivot Tables</span>
                             <span class="bg-[#48B3AF]/10 text-[#48B3AF] text-xs font-semibold px-3 py-1 rounded-full">Reporting</span>
                         </div>
-                        <a href="project3.html" class="w-full bg-[#48B3AF] text-white font-semibold py-3 px-4 rounded-lg hover:bg-[#3da39f] transition-colors duration-300 block text-center">
+                        <a href="project-excel.html" class="w-full bg-[#48B3AF] text-white font-semibold py-3 px-4 rounded-lg hover:bg-[#3da39f] transition-colors duration-300 block text-center">
                             View Details
                         </a>
                     </div>
@@ -390,7 +332,6 @@
             <h2 class="text-4xl font-light text-gray-900 mb-16">EXPERIENCE</h2>
 
             <div class="space-y-8">
-                <!-- JOB 1: Current Position -->
                 <div class="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-shadow duration-300 text-left">
                     <div class="flex justify-between items-start mb-4">
                         <div>
@@ -402,7 +343,6 @@
                     <p class="text-gray-600 leading-relaxed">Planned and optimized delivery routes for maximum efficiency and timely deliveries. Monitored driver performance, reducing delays and improving customer experience. Learned to analyze logistics data and spot operational bottlenecks.</p>
                 </div>
                 
-                <!-- JOB 2: Previous Position -->
                 <div class="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-shadow duration-300 text-left">
                     <div class="flex justify-between items-start mb-4">
                         <div>
@@ -414,7 +354,6 @@
                     <p class="text-gray-600 leading-relaxed">Coordinated day-to-day warehouse and logistics operations. Analyzed operational data to identify inefficiencies and suggest process improvements. Collaborated with various teams to ensure smooth and timely order fulfillment.</p>
                 </div>
                 
-                <!-- JOB 3: Earlier Position -->
                 <div class="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-shadow duration-300 text-left">
                     <div class="flex justify-between items-start mb-4">
                         <div>
@@ -426,7 +365,6 @@
                     <p class="text-gray-600 leading-relaxed">Coordinated day-to-day operations and supported process improvements to enhance service quality. Worked closely with cross-functional teams, streamlining workflows and boosting efficiency. Discovered passion for using data to solve business problems.</p>
                 </div>
 
-                <!-- JOB 4: Starting Position -->
                 <div class="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-shadow duration-300 text-left">
                     <div class="flex justify-between items-start mb-4">
                         <div>
@@ -460,7 +398,6 @@
             <p class="text-xl text-gray-600 mb-16">I typically respond within 24 hours.</p>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                 
-                <!-- Email Card -->
                 <a href="mailto:rokibchi@gmail.com" class="contact-card bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1 cursor-pointer group">
                     <div class="w-16 h-16 bg-[#48B3AF]/10 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-[#48B3AF] transition-colors duration-300">
                         <i class="fa-solid fa-envelope text-2xl text-[#48B3AF] group-hover:text-white transition-colors duration-300"></i>
@@ -469,7 +406,6 @@
                     <span class="text-gray-600 group-hover:text-[#48B3AF] transition-colors duration-300">rokibchi@gmail.com</span>
                 </a>
                 
-                <!-- WhatsApp Card -->
                 <a href="https://wa.me/8801866607355" target="_blank" class="contact-card bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1 cursor-pointer group">
                     <div class="w-16 h-16 bg-[#48B3AF]/10 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-[#48B3AF] transition-colors duration-300">
                         <i class="fa-brands fa-whatsapp text-2xl text-[#48B3AF] group-hover:text-white transition-colors duration-300"></i>
@@ -478,7 +414,6 @@
                     <span class="text-gray-600 group-hover:text-[#48B3AF] transition-colors duration-300">+880 1866 607355</span>
                 </a>
                 
-                <!-- LinkedIn Card -->
                 <a href="https://www.linkedin.com/in/rokiib" target="_blank" class="contact-card bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1 cursor-pointer group">
                     <div class="w-16 h-16 bg-[#48B3AF]/10 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-[#48B3AF] transition-colors duration-300">
                         <i class="fa-brands fa-linkedin text-2xl text-[#48B3AF] group-hover:text-white transition-colors duration-300"></i>
@@ -497,9 +432,7 @@
         </div>
     </footer>
 
-    <!-- JavaScript -->
     <script>
-        // Mobile menu functionality
         document.addEventListener('DOMContentLoaded', function() {
             const menuButton = document.getElementById('menu-button');
             const mobileMenu = document.getElementById('mobile-menu');
@@ -509,7 +442,6 @@
                     mobileMenu.classList.toggle('hidden');
                 });
 
-                // Close mobile menu when clicking on links
                 mobileMenu.querySelectorAll('a').forEach(link => {
                     link.addEventListener('click', () => {
                         mobileMenu.classList.add('hidden');
@@ -517,7 +449,6 @@
                 });
             }
 
-            // Resume button functionality
             const resumeButtons = document.querySelectorAll('#resume-btn, #mobile-resume-btn');
             resumeButtons.forEach(button => {
                 button.addEventListener('click', (e) => {
@@ -526,7 +457,6 @@
                 });
             });
 
-            // Smooth scrolling
             document.querySelectorAll('a[href^="#"]').forEach(anchor => {
                 anchor.addEventListener('click', function (e) {
                     e.preventDefault();
@@ -544,13 +474,11 @@
                 });
             });
 
-            // Update copyright year
             const yearElement = document.getElementById('current-year');
             if (yearElement) {
                 yearElement.textContent = new Date().getFullYear();
             }
 
-            // Header scroll effect
             window.addEventListener('scroll', () => {
                 const header = document.querySelector('header');
                 if (window.scrollY > 50) {
@@ -564,5 +492,10 @@
         });
     </script>
 </body>
-</html>
+</html>'''
 
+# Save the file
+with open('index.html', 'w', encoding='utf-8') as f:
+    f.write(index_html)
+
+print("✅ index.html created successfully!")
