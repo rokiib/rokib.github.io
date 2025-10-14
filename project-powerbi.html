@@ -1,5 +1,4 @@
-# Create Project 3: Excel Analysis
-project_excel = '''<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
@@ -378,17 +377,4 @@ IF((Actual-Target)/Target > 0.1, "✓ Above Target", "On Track"))
         document.getElementById('current-year').textContent = new Date().getFullYear();
     </script>
 </body>
-</html>'''
-
-with open('project-excel.html', 'w', encoding='utf-8') as f:
-    f.write(project_excel)
-
-print("✅ project-excel.html created successfully!")
-print("\n" + "="*60)
-print("ALL FILES CREATED SUCCESSFULLY!")
-print("="*60)
-print("\nYour portfolio website is ready with:")
-print("✓ index.html (main portfolio page)")
-print("✓ project-sql.html (SQL E-commerce Analysis)")
-print("✓ project-powerbi.html (Power BI Dashboard)")
-print("✓ project-excel.html (Excel Sales Analysis)")
+</html>
