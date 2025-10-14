@@ -1,10 +1,9 @@
-# Create Project 2: Power BI Dashboard
-project_powerbi = '''<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Customer Operations Dashboard (Power BI) - Mohammad Rokib Hasan</title>
+    <title>Regional Sales Performance (Excel) - Mohammad Rokib Hasan</title>
     
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%2348B3AF'/><text x='50' y='65' font-family='Arial, sans-serif' font-size='45' font-weight='bold' text-anchor='middle' fill='white'>RH</text></svg>">
     
@@ -72,28 +71,27 @@ project_powerbi = '''<!DOCTYPE html>
             margin: 0.25rem;
         }
 
-        .dashboard-preview {
+        .excel-preview {
             border-radius: 12px;
             overflow: hidden;
             box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
             margin: 2rem 0;
         }
 
-        .dashboard-preview img {
+        .excel-preview img {
             width: 100%;
             height: auto;
         }
 
-        .dax-code {
-            background: #1e1e1e;
-            color: #d4d4d4;
-            padding: 1.5rem;
-            border-radius: 8px;
-            overflow-x: auto;
+        .formula-box {
+            background: #f7f7f7;
+            border-left: 4px solid var(--primary-color);
+            padding: 1rem;
+            border-radius: 4px;
             font-family: 'Courier New', monospace;
             font-size: 0.9rem;
-            line-height: 1.6;
             margin: 1rem 0;
+            overflow-x: auto;
         }
     </style>
 </head>
@@ -113,13 +111,13 @@ project_powerbi = '''<!DOCTYPE html>
     <section class="pt-32 pb-16 bg-gradient-to-br from-[#48B3AF] to-[#3da39f]">
         <div class="container mx-auto px-6">
             <div class="max-w-4xl mx-auto text-center text-white">
-                <h1 class="text-5xl font-bold mb-6">Customer Operations Dashboard</h1>
-                <p class="text-xl mb-8 opacity-90">Interactive Power BI dashboard tracking customer service KPIs and operational efficiency metrics</p>
+                <h1 class="text-5xl font-bold mb-6">Regional Sales Performance Analysis</h1>
+                <p class="text-xl mb-8 opacity-90">Comprehensive Excel dashboard with pivot tables and dynamic charts to track sales trends and regional performance</p>
                 <div class="flex flex-wrap justify-center gap-3">
-                    <span class="badge bg-white text-[#48B3AF]">Power BI</span>
-                    <span class="badge bg-white text-[#48B3AF]">DAX</span>
-                    <span class="badge bg-white text-[#48B3AF]">Data Modeling</span>
-                    <span class="badge bg-white text-[#48B3AF]">Dashboards</span>
+                    <span class="badge bg-white text-[#48B3AF]">Excel</span>
+                    <span class="badge bg-white text-[#48B3AF]">Pivot Tables</span>
+                    <span class="badge bg-white text-[#48B3AF]">Advanced Formulas</span>
+                    <span class="badge bg-white text-[#48B3AF]">Data Visualization</span>
                 </div>
             </div>
         </div>
@@ -130,37 +128,37 @@ project_powerbi = '''<!DOCTYPE html>
         <div class="container mx-auto px-6 max-w-5xl">
 
             <!-- Dashboard Preview -->
-            <div class="dashboard-preview">
-                <!-- REPLACE WITH YOUR ACTUAL DASHBOARD SCREENSHOT -->
-                <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1200&h=600&fit=crop" alt="Power BI Dashboard Preview">
+            <div class="excel-preview">
+                <!-- REPLACE WITH YOUR ACTUAL EXCEL DASHBOARD SCREENSHOT -->
+                <img src="https://images.unsplash.com/photo-1579952363873-27d3bfad9c0d?w=1200&h=600&fit=crop" alt="Excel Dashboard Preview">
             </div>
 
             <!-- Overview -->
             <div class="section-card">
                 <h2 class="text-3xl font-bold text-gray-900 mb-4">Project Overview</h2>
                 <p class="text-gray-700 text-lg leading-relaxed mb-4">
-                    This Power BI dashboard was designed to provide real-time visibility into customer service operations for an e-commerce company. Drawing from my customer service background, I built this dashboard to track key performance indicators that matter most to operations managers: response times, resolution rates, customer satisfaction scores, and team productivity.
+                    This Excel-based sales analysis dashboard provides a comprehensive view of regional sales performance across multiple product categories. Designed for a company with 8 sales regions, the dashboard tracks monthly and quarterly performance, identifies growth opportunities, and highlights underperforming areas requiring attention.
                 </p>
                 <p class="text-gray-700 text-lg leading-relaxed">
-                    The dashboard features interactive filters for date ranges, team members, and issue categories, enabling managers to drill down into specific performance areas. Using DAX measures and calculated columns, I created dynamic KPIs that update automatically as new data is refreshed.
+                    Using advanced Excel features including pivot tables, dynamic named ranges, conditional formatting, and complex formulas (SUMIFS, INDEX-MATCH, VLOOKUP), I created an interactive reporting tool that updates automatically when new sales data is added. The dashboard includes variance analysis, trend forecasting, and automated alerts for significant deviations from targets.
                 </p>
             </div>
 
             <!-- Key Metrics -->
             <div class="section-card">
-                <h2 class="text-3xl font-bold text-gray-900 mb-6">Key Performance Indicators</h2>
+                <h2 class="text-3xl font-bold text-gray-900 mb-6">Key Findings</h2>
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                     <div class="metric-card">
-                        <div class="text-4xl font-bold mb-2">92%</div>
-                        <div class="text-lg opacity-90">Customer Satisfaction Rate</div>
+                        <div class="text-4xl font-bold mb-2">$4.2M</div>
+                        <div class="text-lg opacity-90">Total Annual Sales</div>
                     </div>
                     <div class="metric-card">
-                        <div class="text-4xl font-bold mb-2">2.4 hrs</div>
-                        <div class="text-lg opacity-90">Average Response Time</div>
+                        <div class="text-4xl font-bold mb-2">+22%</div>
+                        <div class="text-lg opacity-90">YoY Growth Rate</div>
                     </div>
                     <div class="metric-card">
-                        <div class="text-4xl font-bold mb-2">87%</div>
-                        <div class="text-lg opacity-90">First Contact Resolution</div>
+                        <div class="text-4xl font-bold mb-2">3 Regions</div>
+                        <div class="text-lg opacity-90">Exceeded 2025 Targets</div>
                     </div>
                 </div>
             </div>
@@ -169,7 +167,7 @@ project_powerbi = '''<!DOCTYPE html>
             <div class="section-card">
                 <h2 class="text-3xl font-bold text-gray-900 mb-4">Problem Statement</h2>
                 <p class="text-gray-700 text-lg leading-relaxed">
-                    The customer service team was manually compiling weekly reports from multiple Excel files, a process that took 4-5 hours per week. Managers lacked real-time visibility into team performance and couldn't quickly identify bottlenecks or underperforming areas. The goal was to create an automated, interactive dashboard that provides instant insights and enables data-driven decision-making.
+                    The sales team was tracking regional performance using multiple disconnected Excel files, making it difficult to compare regions, identify trends, or spot issues quickly. Regional managers needed a consolidated view of their performance against targets, with the ability to drill down into product categories and time periods. The goal was to create a single, easy-to-update dashboard that provides instant insights without requiring technical expertise.
                 </p>
             </div>
 
@@ -178,80 +176,54 @@ project_powerbi = '''<!DOCTYPE html>
                 <h2 class="text-3xl font-bold text-gray-900 mb-4">Methodology</h2>
                 <div class="space-y-4">
                     <div class="bg-gray-50 border-l-4 border-[#48B3AF] p-4 rounded">
-                        <h3 class="font-semibold text-lg mb-2">1. Data Preparation & Modeling</h3>
-                        <p class="text-gray-700">Connected to multiple data sources including CRM system and Excel files. Created a star schema data model with fact tables for tickets and dimension tables for agents, categories, and dates.</p>
+                        <h3 class="font-semibold text-lg mb-2">1. Data Consolidation & Cleaning</h3>
+                        <p class="text-gray-700">Consolidated sales data from 8 regional files into a master dataset. Standardized date formats, product names, and removed duplicates using Power Query and Excel functions.</p>
                     </div>
                     <div class="bg-gray-50 border-l-4 border-[#48B3AF] p-4 rounded">
-                        <h3 class="font-semibold text-lg mb-2">2. DAX Measures Creation</h3>
-                        <p class="text-gray-700">Developed complex DAX measures for KPIs including response time averages, resolution rates, satisfaction scores, and trend analyses using time intelligence functions.</p>
+                        <h3 class="font-semibold text-lg mb-2">2. Pivot Table Analysis</h3>
+                        <p class="text-gray-700">Created multiple pivot tables to analyze sales by region, product category, time period, and salesperson. Used slicers for interactive filtering and drill-down capabilities.</p>
                     </div>
                     <div class="bg-gray-50 border-l-4 border-[#48B3AF] p-4 rounded">
-                        <h3 class="font-semibold text-lg mb-2">3. Visualization Design</h3>
-                        <p class="text-gray-700">Created intuitive visualizations including line charts for trends, bar charts for comparisons, KPI cards for quick insights, and slicers for interactive filtering.</p>
+                        <h3 class="font-semibold text-lg mb-2">3. Advanced Formula Development</h3>
+                        <p class="text-gray-700">Developed complex formulas for variance analysis, growth rate calculations, ranking, and automated alerts using conditional formatting and data validation.</p>
                     </div>
                     <div class="bg-gray-50 border-l-4 border-[#48B3AF] p-4 rounded">
-                        <h3 class="font-semibold text-lg mb-2">4. Automation & Publishing</h3>
-                        <p class="text-gray-700">Set up scheduled data refresh in Power BI Service, ensuring the dashboard updates automatically every morning with previous day's data.</p>
+                        <h3 class="font-semibold text-lg mb-2">4. Dashboard Design & Visualization</h3>
+                        <p class="text-gray-700">Designed a clean, professional dashboard with charts (bar, line, combo), KPI cards, heat maps, and conditional formatting to highlight key insights at a glance.</p>
                     </div>
                 </div>
             </div>
 
-            <!-- DAX Examples -->
+            <!-- Excel Formulas -->
             <div class="section-card">
-                <h2 class="text-3xl font-bold text-gray-900 mb-4">DAX Measures Examples</h2>
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">Key Excel Formulas</h2>
                 
-                <h3 class="text-xl font-semibold text-gray-800 mb-3 mt-6">Average Response Time</h3>
-                <p class="text-gray-600 mb-3">Calculates the average time between ticket creation and first agent response.</p>
-                <div class="dax-code">
-<code>Avg Response Time = 
-CALCULATE(
-    AVERAGEX(
-        Tickets,
-        DATEDIFF(
-            Tickets[Created Date],
-            Tickets[First Response Date],
-            HOUR
-        )
-    ),
-    Tickets[Status] <> "Pending"
-)</code>
+                <h3 class="text-xl font-semibold text-gray-800 mb-3 mt-6">Year-over-Year Growth Calculation</h3>
+                <p class="text-gray-600 mb-3">Calculates percentage growth compared to the same period last year.</p>
+                <div class="formula-box">
+=IFERROR((SUMIFS(Sales[Amount],Sales[Region],$B4,Sales[Year],2025) - 
+SUMIFS(Sales[Amount],Sales[Region],$B4,Sales[Year],2024)) / 
+SUMIFS(Sales[Amount],Sales[Region],$B4,Sales[Year],2024), 0)
                 </div>
 
-                <h3 class="text-xl font-semibold text-gray-800 mb-3 mt-6">Customer Satisfaction Rate</h3>
-                <p class="text-gray-600 mb-3">Percentage of tickets with ratings of 4 or 5 stars out of total rated tickets.</p>
-                <div class="dax-code">
-<code>CSAT Rate = 
-VAR PositiveRatings = 
-    CALCULATE(
-        COUNTROWS(Tickets),
-        Tickets[Rating] >= 4,
-        Tickets[Rating] <> BLANK()
-    )
-VAR TotalRatings = 
-    CALCULATE(
-        COUNTROWS(Tickets),
-        Tickets[Rating] <> BLANK()
-    )
-RETURN
-    DIVIDE(PositiveRatings, TotalRatings, 0)</code>
+                <h3 class="text-xl font-semibold text-gray-800 mb-3 mt-6">Dynamic Top 5 Products</h3>
+                <p class="text-gray-600 mb-3">Extracts top 5 products by sales using INDEX-MATCH and LARGE functions.</p>
+                <div class="formula-box">
+=INDEX(Products[Product Name],
+MATCH(LARGE(Products[Total Sales],ROW(A1)),Products[Total Sales],0))
                 </div>
 
-                <h3 class="text-xl font-semibold text-gray-800 mb-3 mt-6">Month-over-Month Growth</h3>
-                <p class="text-gray-600 mb-3">Compares current month ticket volume to previous month using time intelligence.</p>
-                <div class="dax-code">
-<code>MoM Growth % = 
-VAR CurrentMonth = COUNTROWS(Tickets)
-VAR PreviousMonth = 
-    CALCULATE(
-        COUNTROWS(Tickets),
-        DATEADD(Dates[Date], -1, MONTH)
-    )
-RETURN
-    DIVIDE(
-        CurrentMonth - PreviousMonth,
-        PreviousMonth,
-        0
-    )</code>
+                <h3 class="text-xl font-semibold text-gray-800 mb-3 mt-6">Variance Analysis with Conditional Alert</h3>
+                <p class="text-gray-600 mb-3">Compares actual sales to target and highlights significant negative variances.</p>
+                <div class="formula-box">
+=IF((Actual-Target)/Target < -0.1, "⚠️ Below Target", 
+IF((Actual-Target)/Target > 0.1, "✓ Above Target", "On Track"))
+                </div>
+
+                <h3 class="text-xl font-semibold text-gray-800 mb-3 mt-6">Rolling 3-Month Average</h3>
+                <p class="text-gray-600 mb-3">Smooths out monthly fluctuations to identify trends.</p>
+                <div class="formula-box">
+=AVERAGE(OFFSET($D$2, ROW()-ROW($D$2)-2, 0, 3, 1))
                 </div>
             </div>
 
@@ -261,33 +233,60 @@ RETURN
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div class="bg-gray-50 p-6 rounded-lg">
                         <div class="flex items-center mb-3">
-                            <i class="fas fa-chart-line text-[#48B3AF] text-2xl mr-3"></i>
-                            <h3 class="font-semibold text-lg">Performance Trends</h3>
+                            <i class="fas fa-table text-[#48B3AF] text-2xl mr-3"></i>
+                            <h3 class="font-semibold text-lg">Interactive Pivot Tables</h3>
                         </div>
-                        <p class="text-gray-700">Track key metrics over time with trend lines showing weekly and monthly patterns</p>
+                        <p class="text-gray-700">Multiple pivot tables with slicers for region, product, and time period filtering</p>
                     </div>
                     <div class="bg-gray-50 p-6 rounded-lg">
                         <div class="flex items-center mb-3">
-                            <i class="fas fa-users text-[#48B3AF] text-2xl mr-3"></i>
-                            <h3 class="font-semibold text-lg">Team Performance</h3>
+                            <i class="fas fa-chart-bar text-[#48B3AF] text-2xl mr-3"></i>
+                            <h3 class="font-semibold text-lg">Dynamic Charts</h3>
                         </div>
-                        <p class="text-gray-700">Individual agent metrics with comparisons to team averages and targets</p>
+                        <p class="text-gray-700">Auto-updating charts showing trends, comparisons, and performance against targets</p>
                     </div>
                     <div class="bg-gray-50 p-6 rounded-lg">
                         <div class="flex items-center mb-3">
-                            <i class="fas fa-filter text-[#48B3AF] text-2xl mr-3"></i>
-                            <h3 class="font-semibold text-lg">Interactive Filters</h3>
+                            <i class="fas fa-paint-brush text-[#48B3AF] text-2xl mr-3"></i>
+                            <h3 class="font-semibold text-lg">Conditional Formatting</h3>
                         </div>
-                        <p class="text-gray-700">Dynamic slicers for date ranges, categories, priority levels, and team members</p>
+                        <p class="text-gray-700">Color-coded heat maps and data bars to quickly identify high/low performers</p>
                     </div>
                     <div class="bg-gray-50 p-6 rounded-lg">
                         <div class="flex items-center mb-3">
-                            <i class="fas fa-exclamation-triangle text-[#48B3AF] text-2xl mr-3"></i>
-                            <h3 class="font-semibold text-lg">Alert Indicators</h3>
+                            <i class="fas fa-bell text-[#48B3AF] text-2xl mr-3"></i>
+                            <h3 class="font-semibold text-lg">Automated Alerts</h3>
                         </div>
-                        <p class="text-gray-700">Visual alerts for metrics falling below targets or showing negative trends</p>
+                        <p class="text-gray-700">Visual alerts for regions or products falling more than 10% below targets</p>
                     </div>
                 </div>
+            </div>
+
+            <!-- Technical Implementation -->
+            <div class="section-card">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">Technical Implementation</h2>
+                <ul class="space-y-3 text-gray-700 text-lg">
+                    <li class="flex items-start">
+                        <span class="text-[#48B3AF] mr-3 text-2xl">•</span>
+                        <span><strong>Power Query:</strong> Automated data import and transformation to handle monthly data updates</span>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="text-[#48B3AF] mr-3 text-2xl">•</span>
+                        <span><strong>Named Ranges:</strong> Dynamic named ranges ensure formulas automatically adjust as data grows</span>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="text-[#48B3AF] mr-3 text-2xl">•</span>
+                        <span><strong>Data Validation:</strong> Drop-down lists for consistent data entry and error prevention</span>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="text-[#48B3AF] mr-3 text-2xl">•</span>
+                        <span><strong>Macros (VBA):</strong> Simple macros for one-click data refresh and report generation</span>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="text-[#48B3AF] mr-3 text-2xl">•</span>
+                        <span><strong>Sparklines:</strong> In-cell trend charts for quick visual reference in summary tables</span>
+                    </li>
+                </ul>
             </div>
 
             <!-- Results & Impact -->
@@ -296,52 +295,53 @@ RETURN
                 <ul class="space-y-3 text-gray-700 text-lg">
                     <li class="flex items-start">
                         <span class="text-[#48B3AF] mr-3 text-2xl">✓</span>
-                        <span>Reduced weekly reporting time from 4-5 hours to 15 minutes with automated data refresh</span>
+                        <span>Reduced monthly reporting time from 6 hours to 30 minutes through automation</span>
                     </li>
                     <li class="flex items-start">
                         <span class="text-[#48B3AF] mr-3 text-2xl">✓</span>
-                        <span>Enabled managers to identify and address performance issues in real-time rather than waiting for weekly reports</span>
+                        <span>Identified 2 underperforming regions 3 months earlier than previous process, enabling corrective action</span>
                     </li>
                     <li class="flex items-start">
                         <span class="text-[#48B3AF] mr-3 text-2xl">✓</span>
-                        <span>Improved team accountability with transparent, accessible performance metrics visible to all team members</span>
+                        <span>Discovered seasonal patterns leading to better inventory planning and 12% reduction in stockouts</span>
                     </li>
                     <li class="flex items-start">
                         <span class="text-[#48B3AF] mr-3 text-2xl">✓</span>
-                        <span>Increased customer satisfaction score by 8% within 3 months through data-driven coaching interventions</span>
+                        <span>Improved sales team accountability with transparent, accessible performance metrics</span>
                     </li>
                     <li class="flex items-start">
                         <span class="text-[#48B3AF] mr-3 text-2xl">✓</span>
-                        <span>Dashboard adopted by 3 additional teams within the organization after initial success</span>
+                        <span>Dashboard adopted as standard reporting tool across all 8 regional offices</span>
                     </li>
                 </ul>
             </div>
 
             <!-- Tools & Technologies -->
             <div class="section-card">
-                <h2 class="text-3xl font-bold text-gray-900 mb-4">Tools & Technologies</h2>
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">Tools & Techniques</h2>
                 <div class="flex flex-wrap gap-3">
-                    <span class="badge">Power BI Desktop</span>
-                    <span class="badge">Power BI Service</span>
-                    <span class="badge">DAX</span>
+                    <span class="badge">Microsoft Excel</span>
+                    <span class="badge">Pivot Tables</span>
                     <span class="badge">Power Query</span>
-                    <span class="badge">Data Modeling</span>
-                    <span class="badge">Star Schema</span>
-                    <span class="badge">Time Intelligence</span>
-                    <span class="badge">Excel Integration</span>
-                    <span class="badge">Scheduled Refresh</span>
+                    <span class="badge">VLOOKUP/INDEX-MATCH</span>
+                    <span class="badge">SUMIFS/COUNTIFS</span>
+                    <span class="badge">Conditional Formatting</span>
+                    <span class="badge">Data Validation</span>
+                    <span class="badge">Charts & Graphs</span>
+                    <span class="badge">Named Ranges</span>
+                    <span class="badge">VBA Macros</span>
                 </div>
             </div>
 
-            <!-- GitHub/Download Link -->
+            <!-- Download Link -->
             <div class="section-card bg-gradient-to-r from-gray-800 to-gray-900 text-white">
                 <div class="flex items-center justify-between">
                     <div>
-                        <h2 class="text-2xl font-bold mb-2">Download Sample Dashboard</h2>
-                        <p class="opacity-90">Access the .pbix file and sample dataset for exploration</p>
+                        <h2 class="text-2xl font-bold mb-2">Download Excel Template</h2>
+                        <p class="opacity-90">Get the complete Excel workbook with sample data and instructions</p>
                     </div>
                     <a href="#" class="bg-white text-gray-900 font-semibold py-3 px-8 rounded-lg hover:bg-gray-100 transition-colors duration-300 flex items-center gap-2">
-                        <i class="fas fa-download text-xl"></i>
+                        <i class="fas fa-file-excel text-xl text-green-600"></i>
                         <span>Download</span>
                     </a>
                 </div>
@@ -349,16 +349,16 @@ RETURN
 
             <!-- Navigation -->
             <div class="flex justify-between items-center mt-12">
-                <a href="project-sql.html" class="text-[#48B3AF] font-semibold hover:underline flex items-center gap-2">
+                <a href="project-powerbi.html" class="text-[#48B3AF] font-semibold hover:underline flex items-center gap-2">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
                     </svg>
                     Previous Project
                 </a>
-                <a href="project-excel.html" class="text-[#48B3AF] font-semibold hover:underline flex items-center gap-2">
-                    Next Project
+                <a href="index.html" class="text-[#48B3AF] font-semibold hover:underline flex items-center gap-2">
+                    Back to Projects
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path>
                     </svg>
                 </a>
             </div>
@@ -377,9 +377,4 @@ RETURN
         document.getElementById('current-year').textContent = new Date().getFullYear();
     </script>
 </body>
-</html>'''
-
-with open('project-powerbi.html', 'w', encoding='utf-8') as f:
-    f.write(project_powerbi)
-
-print("✅ project-powerbi.html created successfully!")
+</html>
